@@ -79,6 +79,8 @@ hand-built stages and `World::equivalent` to compare two worlds.
 |---|---|
 | `stage.hpp` | `StageSpec`, `Stage {spec, blocked, openness, entry, exit}`, `stage_seed`, `stage_spec`, `generate_stage`, `kNoExit` |
 | `geography.hpp` | `GeographyParams`, `terrain_at`, `TerrainSample`, `generate_geography(seed, params, rect)`, `generate_square`, `GeographyRegion {rect, elevation_m, cover, body, bodies}`, `WaterBody`, `CellCorner`, `SquareCoord`, `square_of`, `square_rect`, `kGeoCellTiles`, `kSquareCells` |
+| `chunk.hpp` | `WorldCell {x, y}` (int64, `+ Vec2i`), `ChunkCoord {x, y}`, `kChunkSide`, `floor_div`, `chunk_of`, `chunk_origin`, `chunk_seed`, `kChunkSeedSalt` |
+| `map_terrain.hpp` | `TerrainParams {wall_chance}`, `wall_at`, `fill_terrain` (rect and whole-grid), `kTerrainSalt` |
 | `settlement_site.hpp` | `SiteParams`, `place_sites`, `score_site`, `site_candidates`, `site_cell_rect`, `SettlementSite`, `SiteSize`, `Landmark` |
 | `noise.hpp` | `value_noise`, `fbm`, `ridged`, `Octaves`, and the scanning forms `NoiseScan`, `FbmScan`, `NoiseRow`, `FbmRow` (same bits, faster in rows); `kNoiseOne` (Q16) |
 
@@ -90,7 +92,7 @@ hand-built stages and `World::equivalent` to compare two worlds.
 | `content.hpp` | `load_content(sources)`, `ContentSource`, `ContentLoad`, `Content` (`item`, `item_count`, `item_id`, `name`, `parent`, `ancestry`, `abstract`, `tags`, `has`, `int_at`, `string_at`, `has_record`, `remap`, `remap_count`, `for_each_leaf`), `ItemId`, `ContentLeaf`, `kJunkItemId` |
 | `memory.hpp` | `MapMemory` (`reset`, `remember(sight)`, `remembered`, `mark`, `count`, `cells`) |
 | `look.hpp` | `LookCursor` (`begin`, `end`, `step(dir, cells, sight, bounds)`, `cell`, `active`), `LookReport`, `look_at`, `legible`, `kLookJumpCells`, `kLegibleRangeCells` |
-| `item_store.hpp` | `ItemStore` (`place`, `place_line`, `move`, `remove`, `grow`, `shrink`, `at`, `in`, `listing`, `thing`, `thing_at`, `line_at`, `compartments`, `compartments_of`, `next_id`), `ThingId`, `Thing`, `Line`, `Entry`, `Location`, `Address`, `Placed`, `ItemStoreParams`, `kMaxEntriesPerLocation`, `kQualityScale` |
+| `item_store.hpp` | `ItemStore` (`place`, `place_line`, `move`, `remove`, `grow`, `shrink`, `at`, `in`, `listing`, `thing`, `thing_at`, `line_at`, `compartments`, `compartments_of`, `next_id`), `ThingId`, `Thing`, `Line`, `Entry`, `Location`, `location_before`, `LocationBefore`, `Address`, `Placed`, `ItemStoreParams`, `kMaxEntriesPerLocation`, `kQualityScale` |
 | `look_label.hpp` | `far_label(content, archetype)`, `FarLabel`, `ThingKind` (`Item`, `Container`, `Sign`) |
 
 ## Persistence and the long clock
